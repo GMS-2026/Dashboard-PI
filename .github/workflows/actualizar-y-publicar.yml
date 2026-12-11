@@ -1,0 +1,61 @@
+name: Actualizar SPP y publicar tablero
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    # 08:00 y 15:00 en Peru (UTC-5), todos los dias.
+    - cron: '0 13,20 * * *'
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: dashboard-pi-pages
+  cancel-in-progress: false
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Sincronizar ST_M_SPP
+        if: github.event_name != 'push'
+        env:
+          GOOGLE_SHEETS_CREDENTIALS: ${{ secrets.GOOGLE_SHEETS_CREDENTIALS }}
+        run: |
+          if [ -z "$GOOGLE_SHEETS_CREDENTIALS" ]; then
+            echo 'Falta configurar GOOGLE_SHEETS_CREDENTIALS.' >&2
+            exit 1
+          fi
+          python -m pip install 'google-auth>=2.35,<3' 'requests>=2.32,<3'
+          python scripts/actualizar_spp.py --google
+      - name: Guardar corte si cambió
+        if: github.event_name != 'push'
+        run: |
+          git add data/spp.json data/spp.js data/spp_meta.json data/spp_meta.js
+          if ! git diff --cached --quiet; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git commit -m 'Actualizar ST_M_SPP desde Google Sheets'
+            git push origin HEAD:main
+          fi
+      - uses: actions/configure-pages@v5
+      - name: Preparar sitio
+        run: |
+          mkdir -p _site
+          cp index.html AUDITORIA_DATOS.txt _site/
+          cp -r css js data img _site/
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - name: Publicar
+        id: deployment
+        uses: actions/deploy-pages@v4

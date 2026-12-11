@@ -1,0 +1,38 @@
+/* V8 · color territorial, contraste y visualización operativa del inicio. */
+.map-stage {
+    background: radial-gradient(ellipse at 65% 40%, #f5fbf9 0%, #e4f4f3 58%, #d5eaf0 100%);
+    border: 1px solid #cbdfe2;
+    border-radius: 12px;
+    padding: 12px 6px;
+    overflow: hidden;
+}
+.peru-map { height: 488px; max-height: none; min-height: 0; }
+.peru-land { filter: drop-shadow(0 3px 4px #173a5620); }
+.peru-region { stroke: #fff; stroke-width: 1.35; transition: fill .2s, stroke .2s, opacity .2s; }
+.peru-region:hover { fill: #e3a4b7; stroke: #8f1733; stroke-width: 2; }
+.peru-region.is-active { fill: #8f1733; stroke: #fff; stroke-width: 2.5; }
+.peru-map .is-dim { opacity: .78; }
+.peru-map .is-dim:hover { opacity: 1; }
+.peru-marker rect { fill: #fff; stroke: #24485a; stroke-width: .8; filter: drop-shadow(0 2px 2px #173a5633); }
+.peru-marker text { font: 750 12.5px var(--font-ui); fill: #173a56; }
+.peru-marker:hover rect, .peru-marker.is-active rect { fill: #8f1733; stroke: white; stroke-width: 1.1; }
+.peru-marker:hover text, .peru-marker.is-active text { fill: #fff; }
+.map-foot { align-items: center; flex-wrap: wrap; }
+.map-scale-v8 { gap: 8px; flex-wrap: wrap; }
+.map-scale-v8 .scale-item { display: inline-flex; align-items: center; gap: 4px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.map-scale-v8 .scale-item i { width: 13px; height: 11px; border: 1px solid #173a5619; }
+.restart-matrix { border: 1px solid #e1e7ec; border-radius: 9px; overflow: hidden; }
+.restart-row { display: grid; grid-template-columns: minmax(90px,1.35fr) minmax(65px,1fr) minmax(65px,1fr) 42px; gap: 7px; align-items: center; width: 100%; border: 0; background: white; color: #173a56; padding: 5px 8px; text-align: left; font: 600 12px var(--font-ui); }
+.restart-row > :not(:first-child) { text-align: center; }
+.restart-head { background: #edf2f5; color: #526577; font-size: 10px; padding-block: 9px; }
+.restart-scroll { max-height: 240px; overflow-y: auto; }
+.restart-scroll .restart-row + .restart-row { border-top: 1px solid #eef2f4; }
+.restart-scroll .restart-row:hover { background: #faf1f4; }
+.restart-scroll .restart-row.is-active { outline: none; box-shadow: inset 3px 0 #8f1733; background: #faedf1; }
+.restart-cell { padding: 5px; border-radius: 5px; color: var(--cell-ink); font-variant-numeric: tabular-nums; font-size: 13px; background: rgba(182,112,26,var(--strength)); animation: restartFade .4s ease-out both; }
+.restart-cell.stopped { background: rgba(143,23,51,var(--strength)); }
+.restart-row strong { font-size: 13px; color: #173a56; }
+@keyframes restartFade { from {opacity:0; transform: translateY(3px);} to {opacity:1;transform:translateY(0);} }
+@media (max-width:1100px) { .peru-map { height: 450px; } }
+@media (max-width:600px) { .peru-map {height: 390px;} .restart-row {gap:4px;padding-inline:4px;grid-template-columns:minmax(82px,1.25fr) minmax(56px,1fr) minmax(56px,1fr) 35px;} .restart-head {font-size:9px;} }
+@media (prefers-reduced-motion:reduce) { .restart-cell {animation:none;} }

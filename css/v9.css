@@ -1,0 +1,35 @@
+/* V9 · ajustes de espacio, territorio y detalle financiero. */
+.panel>.chart-svg.chart-wide{height:236px;max-height:236px;}
+.grid.two .panel>.chart-svg{height:208px;max-height:208px;}
+.grid.two.wide-left>.panel,.funding-grid>.panel,.overview-management>.panel,.territory-v5>.panel{display:flex;flex-direction:column;justify-content:flex-start;}
+.grid.two.wide-left>.panel h2,.funding-grid>.panel h2{min-height:40px;display:flex;align-items:flex-end;}
+.grid.two.wide-left>.panel .priority-list,.grid.two.wide-left>.panel .chart-summary,.grid.two.wide-left>.panel .chart-key,.funding-grid>.panel .chart-key{margin-top:8px;}
+.map-stage{background:linear-gradient(180deg,#d8e8ef 0%,#e8f2f6 34%,#f5fafc 100%);border:1px solid #bfd4dc;box-shadow:inset 0 0 0 1px #edf6f8;}
+.peru-backdrop{fill:#f8fbfd;stroke:#d5e5ea;stroke-width:1.4;}
+.peru-land{filter:drop-shadow(0 6px 10px #173a5618);}
+.peru-region{stroke:#f7fbfd;stroke-width:1.55;}
+.peru-region:hover{stroke:#8f1733;}
+.peru-marker rect{fill:#ffffff;stroke:#264a5c;}
+.map-panel .panel h2{margin-bottom:10px;}
+.monthly-detailed .month-label{font-weight:700;font-size:11.5px;}
+.monthly-detailed .month-label-a{fill:#173a56;}
+.monthly-detailed .month-label-d{fill:#15835e;}
+.monthly-summary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px;}
+.monthly-summary>div{padding:8px 10px;border-radius:8px;background:#f6f8fa;border-left:3px solid #173a56;}
+.monthly-summary>div:last-child{border-left-color:#15835e;}
+.monthly-summary small{display:block;font-size:11px;color:#5f7385;}
+.monthly-summary b{display:block;font-size:14px;color:#173a56;margin-top:3px;}
+.cause-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;}
+.cause-card{position:relative;border:1px solid #e4e9ee;border-radius:9px;background:#fff;padding:10px 12px 11px;text-align:left;overflow:hidden;}
+.cause-card small{display:block;font-size:10px;color:#7a8b9b;text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px;}
+.cause-card span{display:block;font-size:12px;font-weight:650;color:#173a56;line-height:1.35;max-height:3.3em;overflow:hidden;}
+.cause-card b{display:block;font-size:19px;color:#8f1733;margin-top:8px;position:relative;z-index:1;}
+.cause-card i{position:absolute;left:0;right:auto;bottom:0;height:4px;width:calc(var(--fill) * 100%);background:linear-gradient(90deg,#f1b7c7,#8f1733);}
+.cause-card:hover{background:#fbf3f6;}
+.dot-list{gap:7px;}
+.dot-row{padding:9px 8px;border:1px solid #e7edf2;border-radius:7px;}
+.dot-row:hover{background:#faf4f6;}
+.trend-list{gap:8px;}
+.trend-item{padding:8px 9px 4px;}
+.pending-list button,.status-row,.case-cell,.priority-row,.year-row{min-height:34px;}
+@media(max-width:900px){.cause-grid,.monthly-summary{grid-template-columns:1fr;}}

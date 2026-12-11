@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GMS | Proyectos de Inversión</title>
+  <link rel="stylesheet" href="css/identidad-pml.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/ayuda-memoria.css">
+  <link rel="stylesheet" href="css/v3.css">
+  <link rel="stylesheet" href="css/v4.css">
+  <link rel="stylesheet" href="css/v5.css">
+  <link rel="stylesheet" href="css/v7.css">
+  <link rel="stylesheet" href="css/v8.css">
+  <link rel="stylesheet" href="css/v9.css">
+  <link rel="stylesheet" href="css/v10.css">
+  <link rel="stylesheet" href="css/v11.css">
+</head>
+<body>
+  <div class="page-accent"></div>
+  <div class="app-shell">
+    <div class="dashboard-frame">
+      <div class="dashboard">
+        <aside class="sidebar">
+          <div class="sidebar__brand">
+            <img alt="Provías Descentralizado" src="https://gms-2026.github.io/Dashboard-PML-LEY-32416/img/logos/logo-pvdes.png" onerror="this.hidden=true;document.getElementById('wordmark').hidden=false">
+            <div class="wordmark" id="wordmark" hidden><b>PROVÍAS<br>DESCENTRALIZADO</b><small>Ministerio de Transportes y Comunicaciones</small></div>
+          </div>
+          <nav aria-label="Módulos" class="menu" id="nav"></nav>
+          <div class="sidebar__footer"><small>Unidad responsable</small><b>Gerencia de Monitoreo y Seguimiento</b><p>Coordinación de Proyectos de Inversión</p></div>
+        </aside>
+        <main class="main">
+          <header class="hero">
+            <div><div class="eyebrow">PROYECTOS DE INVERSIÓN / GMS</div><h1 id="title"></h1></div>
+            <div class="hero-right"><div class="date" id="headerCut">Corte físico-financiero<b>27.11.2026</b></div><div class="view-export-actions" id="viewExports"><button class="btn" onclick="printDashboard()">Imprimir / PDF</button><button class="btn" onclick="exportDashboardWord()">Word</button></div></div>
+          </header>
+          <div class="scope"><b id="scopeText">Cartera de inversiones</b></div>
+          <section class="card filterbar filters" id="filters">
+            <label>Departamento<select id="region"></select></label>
+            <label>Provincia<select id="provincia"></select></label>
+            <label>Distrito<select id="distrito"></select></label>
+            <label>Entidad ejecutora<select id="pliego"></select></label>
+            <label>CUI / inversión / entidad<input id="query" placeholder="Buscar" list="cuis"><datalist id="cuis"></datalist></label>
+            <button class="btn" id="reset">Restablecer</button>
+          </section>
+          <div id="subnav" class="module-tabs" hidden></div>
+          <div id="selections" class="selection-bar"></div>
+          <div id="view"></div>
+          <footer class="footer">GMS · Proyectos de Inversión</footer>
+        </main>
+      </div>
+    </div>
+  </div>
+  <dialog id="detail"><div class="dialog-head"><h2>Detalle de inversión</h2><button class="btn" id="close">Cerrar ×</button></div><div id="detailBody"></div></dialog>
+  <script src="data/cartera.js"></script>
+  <script src="data/costos.js"></script>
+  <script src="data/spp.js"></script>
+  <script src="data/spp_meta.js"></script>
+  <script src="data/demanda.js"></script>
+  <script src="data/apm.js"></script>
+  <script src="data/convenios.js"></script>
+  <script src="data/convenios_detalle.js"></script>
+  <script src="js/core.js"></script>
+  <script src="js/graficos.js"></script>
+  <script src="js/vis-v7.js"></script>
+  <script src="js/cartera.js"></script>
+  <script src="data/peru-departamentos.js"></script>
+  <script src="js/territorio.js"></script>
+  <script src="js/finanzas.js"></script>
+  <script src="js/gestion.js"></script>
+  <script src="js/inicio.js"></script>
+  <script src="js/institucional.js"></script>
+  <script src="js/memo-export.js"></script>
+  <script src="js/memo-chart.js"></script>
+  <script src="js/docx-editable.js"></script>
+  <script src="js/ayuda-memoria.js"></script>
+  <script src="js/report-export.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

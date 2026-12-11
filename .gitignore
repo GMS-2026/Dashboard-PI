@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+_site/
+.env
+credentials*.json
+service-account*.json
+
+# Fuentes y credenciales locales (nunca publicar los Excel originales)
+*.xlsx
+*.xlsm
+*.xls
+*.pem
+*.key
+.venv/

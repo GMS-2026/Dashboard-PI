@@ -1,0 +1,26 @@
+AUDITORÍA DE DATOS | DASHBOARD PI V2
+Extracción reproducida desde los Excel originales recuperados de Google Drive.
+Comparación de todos los campos y registros de las seis bases V1 vs V2:
+
+apm: 120 registros; V1 = V2 (igualdad de valores y orden).
+cartera: 481 registros; V1 = V2 (igualdad de valores y orden).
+convenios: 6 registros; V1 = V2 (igualdad de valores y orden).
+convenios_detalle: 86 filas nominales nuevas, extraídas de hojas de especialistas; no equivalen necesariamente a 76 instrumentos del resumen.
+costos: 607 registros; V1 = V2 (igualdad de valores y orden).
+demanda: 24 registros; V1 = V2 (igualdad de valores y orden).
+spp: 2221 registros; V1 = V2 (igualdad de valores y orden).
+
+CONCILIACIÓN:
+MMS: 481 registros, 474 CUI únicos; PIM 866,747,669.00; devengado 617,674,973.22; ejecución 71.26%.
+Directorio: PIM 859,212,852.00; devengado 562,584,424.04; ejecución reportada 65.48%. Universo no conciliado.
+APM: 120 registros (119 CUI únicos); programación 2027 503,114,970.54; 2028 273,092,294.61; 2029 317,639,087.17. Directorio reporta 493,114,970.54, 261,882,682.75 y 317,639,087.17.
+SPP: 2221 solicitudes (no CUI únicos); 2095 abandono/no elegible (agrupación), 75 financiado, 51 trámite (clasificación aplicada en el convertidor).
+Demandas: 16 registros de 15 PI por 33,855,564.00 y 8 registros de 8 PI por 89,347,558.00.
+Convenios: 6 especialistas, 76 instrumentos; 66 suscritos, 5 en trámite y 5 sin respuesta. Detalle: 86 filas nominales; no se cuentan como instrumentos únicos.
+BDCOSTOS: 607 filas; se evita sumar junto a MMS; las series mensuales se basan en coincidencias de llave única (CUI-tramo).
+
+FUENTES: https://drive.google.com/drive/folders/1N17Ghfukaf7FeaQT7Y6GIHsZHcFYw0tH
+Diseño de referencia: Tablero_NORVRAEM_V2.html y Mockup_final_Ley_32416.html, recuperados de trabajos previos. No se pudo acceder al repositorio vivo ni al PBIX.
+Validación: se comprobó igualdad de las seis bases, sintaxis JS, navegación, filtro territorial, búsqueda de CUI, caso inexistente, generación de ficha y descarga Word en navegador con recursos locales incorporados para prueba. No se comprobó publicación en GitHub Pages.
+
+V6: ST_M_SPP, corte 10/12/2026. 2223 solicitudes válidas, 1169 CUI únicos, 2098 abandono/no elegible, 50 en trámite, 75 financiadas. Se excluye ítem 2053 (CUI inválido 4.0). Los costos numéricos en formato texto se convierten a números. No se infiere el año financiado. Los demás archivos de datos no se modifican.

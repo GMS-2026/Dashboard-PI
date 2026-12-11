@@ -1,0 +1,164 @@
+.memo-controls form{
+display:flex;
+flex-wrap:wrap;
+align-items:end;
+gap:8px}
+.memo-controls label{
+display:grid;
+gap:5px;
+color:var(--muted);
+font-size:10px;
+font-weight:700;
+min-width:210px}
+.memo-controls input{
+border:1px solid #dfe4ea;
+border-radius:7px;
+min-height:34px;
+padding:8px;
+color:var(--azul)}
+.memo-controls button:disabled{
+opacity:.45;
+cursor:not-allowed}
+.memo-controls #memoStatus{
+margin-top:8px}
+.memo-paper{
+max-width:1060px;
+margin:0 auto 15px;
+padding:24px 30px;
+background:white;
+border:1px solid var(--borde);
+border-radius:12px;
+box-shadow:0 2px 8px #1018280a}
+.memo-header{
+border-bottom:4px solid var(--vino);
+padding-bottom:10px;
+margin-bottom:18px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+color:var(--azul)}
+.memo-brand{
+font-size:15px;
+font-weight:750}
+.memo-brand small,.memo-cut{
+font-size:10px;
+font-weight:400;
+color:var(--muted)}
+.memo-cut{
+text-align:right}
+.memo-paper>h2{
+font-size:22px;
+text-align:center;
+letter-spacing:.3px}
+.memo-cui{
+font-size:19px;
+text-align:center;
+font-weight:750;
+color:var(--vino);
+margin:7px 0}
+.memo-name{
+font-size:13px;
+font-weight:650;
+text-align:center;
+margin:10px auto 18px;
+line-height:1.5;
+max-width:800px}
+.memo-block{
+margin:16px 0;
+border-top:1px solid var(--borde);
+padding-top:12px;
+break-inside:auto}
+.memo-block h3{
+font-size:14px;
+color:var(--vino);
+margin-bottom:10px}
+.memo-fields{
+display:grid;
+grid-template-columns:repeat(3,minmax(0,1fr));
+gap:7px;
+margin:9px 0}
+.memo-field{
+padding:9px;
+background:#f5f7f9;
+border-radius:6px;
+overflow-wrap:anywhere}
+.memo-field small{
+display:block;
+color:var(--muted);
+font-size:10px;
+margin-bottom:5px}
+.memo-field b{
+color:var(--azul);
+font-size:12px}
+.memo-component{
+padding:9px 0 12px;
+border-bottom:1px dashed var(--borde)}
+.memo-component h4{
+font-size:11px;
+color:var(--azul);
+margin:9px 0 3px}
+.memo-text{
+font-size:11px;
+white-space:pre-wrap;
+line-height:1.5;
+overflow-wrap:anywhere}
+.memo-source{
+display:block;
+color:var(--muted);
+font-size:10px;
+margin-top:8px}
+.memo-table{
+overflow:auto}
+.memo-table td{
+min-width:65px;
+overflow-wrap:anywhere}
+.memo-foot{
+border-top:1px solid var(--borde);
+padding-top:10px;
+font-size:10px;
+color:var(--muted);
+margin-top:14px}
+.memo-paper .chart-svg{
+max-height:180px}
+.memo-paper .chart-key{
+margin-bottom:10px}
+@media(max-width:650px){
+.memo-fields{
+grid-template-columns:1fr 1fr}
+.memo-paper{
+padding:15px}
+}
+@media print{
+@page{
+size:A4;
+margin:12mm}
+body:has(#memoPaper){
+background:white}
+body:has(#memoPaper) .page-accent,body:has(#memoPaper) .sidebar,body:has(#memoPaper) .hero,body:has(#memoPaper) .scope,body:has(#memoPaper) .filters,body:has(#memoPaper) .footer,body:has(#memoPaper) .memo-controls{
+display:none!important}
+body:has(#memoPaper) .app-shell,body:has(#memoPaper) .dashboard-frame,body:has(#memoPaper) .dashboard,body:has(#memoPaper) .main,body:has(#memoPaper) .memo-paper{
+display:block;
+padding:0;
+margin:0;
+max-width:none;
+min-height:0;
+border:0;
+box-shadow:none;
+background:white}
+body:has(#memoPaper) .memo-table{
+overflow:visible}
+body:has(#memoPaper) th{
+position:static}
+body:has(#memoPaper) .memo-paper tr{
+break-inside:avoid}
+body:has(#memoPaper) .memo-paper h3{
+break-after:avoid}
+body:has(#memoPaper) .memo-paper .memo-field{
+background:#f5f7f9;
+print-color-adjust:exact}
+body:has(#memoPaper) .memo-paper table{
+font-size:8pt}
+body:has(#memoPaper) .memo-paper .memo-header{
+print-color-adjust:exact}
+}
+

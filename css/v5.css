@@ -1,0 +1,52 @@
+/* V5 - gráficos de altura acotada, escala y tipografía PML. */
+:root {--font-ui:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;}
+body {font-family:var(--font-ui);}
+#reset {min-height:37px;min-width:128px;padding:8px 17px;background:#173a56;color:white;border:1px solid #173a56;font-size:13px;font-weight:650;align-self:end;}
+#reset:hover {background:#244e6e;}
+/* No escalar el SVG a todo el ancho de una tarjeta. */
+.panel>.chart-svg {display:block;width:100%;height:226px;max-height:226px;margin:0 auto;}
+.grid.two .panel>.chart-svg {height:216px;max-height:216px;}
+.panel>.chart-svg.chart-wide {height:254px;max-height:254px;}
+.panel>.chart-svg.chart-compact {height:202px;max-height:202px;}
+.chart-svg text {font-family:var(--font-ui);font-size:13px;}
+.chart-svg .bar-number {font-size:13px;font-weight:700;}
+.chart-key {justify-content:center;gap:14px;flex-wrap:wrap;}
+.chart-summary {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:4px 0 0;}
+.chart-summary>div {padding:7px 8px;border-radius:7px;background:#f4f6f8;border-left:3px solid var(--series);font-size:11px;color:#5a6878;}
+.chart-summary b {display:block;font-size:14px;color:#173a56;margin-top:2px;}
+.funding-grid {display:grid;grid-template-columns:minmax(0,1.22fr) minmax(0,1fr);gap:11px;align-items:start;margin-bottom:11px;}
+.funding-grid .panel {margin:0;}
+.funding-timeline {display:grid;gap:7px;}
+.funding-timeline h3 {font-size:13px;margin:0 0 4px;color:#173a56;}
+.funding-timeline p {font-size:12px;line-height:1.35;margin:3px 0;}
+.funding-timeline>div+div {border-top:1px solid #e7ebef;padding-top:8px;}
+.rank-scroll {max-height:270px;overflow:auto;}
+.territory-v5 {display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:11px;align-items:start;}
+.map-header {display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid #edf0f3;padding-bottom:9px;margin-bottom:7px;}
+.map-header h2 {border:0;margin:0;padding:0;}
+.map-header label {display:flex;align-items:center;gap:7px;font-size:12px;}
+.map-header select {font:12px var(--font-ui);padding:6px;border:1px solid #dbe2e8;border-radius:6px;background:white;color:#173a56;max-width:170px;}
+.map-stage {background:linear-gradient(120deg,#f6f9fb,#eaf1f6);border:1px solid #e1e9ef;border-radius:9px;display:flex;align-items:center;justify-content:center;padding:8px 4px;}
+.peru-map {width:100%;height:460px;max-height:calc(100vh - 155px);min-height:340px;display:block;}
+.peru-region {stroke:#fff;stroke-width:1.1;stroke-linejoin:round;transition:fill .2s;cursor:pointer;}
+.peru-region:hover {fill:#c48598;stroke:#8f1733;stroke-width:2;}
+.peru-region.is-active {fill:#8f1733;stroke:#711028;stroke-width:2;outline:none;background:none;}
+.peru-map .is-dim {opacity:.68;}
+.peru-marker {cursor:pointer;outline:none;}
+.peru-marker rect {fill:#fff;stroke:#173a56;stroke-width:1;filter:drop-shadow(0 1px 1px #173a562c);}
+.peru-marker text {font:700 13px var(--font-ui);fill:#173a56;pointer-events:none;}
+.peru-marker:hover rect,.peru-marker.is-active rect {fill:#8f1733;stroke:#8f1733;}
+.peru-marker:hover text,.peru-marker.is-active text {fill:#fff;}
+.peru-marker.is-active {outline:none;background:none;}
+.map-foot {display:flex;justify-content:space-between;gap:8px;padding:10px 2px 0;font-size:11px;color:#526577;}
+.map-scale {display:flex;align-items:center;gap:4px;}.map-scale i {display:inline-block;width:15px;height:10px;border-radius:2px;background:#e0e9ef;}.map-scale i:nth-of-type(2){background:#bfd1df;}.map-scale i:nth-of-type(3){background:#9eb9cb;}
+.map-aside .key-value {display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid #edf0f3;}
+.map-aside .key-value:last-child {border-bottom:0;}
+.map-aside .key-value b {font-size:14px;}
+.stack-segment {position:relative;display:block;height:100%;min-width:0;}
+.stack-segment span {position:absolute;inset:0;display:grid;place-items:center;font-size:10px;color:white;font-weight:650;line-height:1;}
+.bar .track:has(.stack-segment) {height:17px;}
+.spp-history {max-height:280px;}.year-row {grid-template-columns:40px minmax(45px,1fr) 44px 40px 40px 45px;gap:5px;}.year-row .track {height:10px;}.year-row small {text-align:right;color:#526577;font-size:10.5px;}.year-head {font-size:10px;color:#526577;cursor:default;}.year-head:hover {background:none;}
+@media(max-width:1100px){.funding-grid,.territory-v5 {grid-template-columns:1fr;}.peru-map {height:420px;}.rank-scroll{max-height:250px;}}
+@media(max-width:740px){.chart-summary{grid-template-columns:1fr;}.map-header{flex-wrap:wrap;}.panel>.chart-svg.chart-wide{height:210px;}.year-row{grid-template-columns:35px 1fr 35px 34px 34px 38px;gap:3px;}}
+.tablewrap td.numeric-cell {white-space:nowrap;text-align:right;min-width:72px;font-variant-numeric:tabular-nums;}
